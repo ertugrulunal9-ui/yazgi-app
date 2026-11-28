@@ -4,6 +4,7 @@
     "slug": "yazgi",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "assetBundlePatterns": [
@@ -49,7 +50,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#121212"
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#0F1629"
       },
       "package": "com.yazgi.app",
       "googleServicesFile": "./google-services.json"
