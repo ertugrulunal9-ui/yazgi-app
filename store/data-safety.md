@@ -24,7 +24,7 @@
 | Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | **Evet** |
 | Toplanan tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? | **Evet** (Google Mobile Ads ve Firebase: TLS/HTTPS) |
 | Hesap oluşturma yöntemi | **Uygulama hesap oluşturmayı desteklemiyor** (silme URL'si gerekmez) |
-| Kullanıcılar verilerinin silinmesini isteyebilir mi? | **Evet** — e-posta: yazgi.app.contact@gmail.com (gizlilik politikası 7. bölüm). Cihazdaki veriler uygulama silinince silinir. **doğrula:** Analytics silme talebi için Google Analytics "Kullanıcı silme" akışını (app instance ID ile) nasıl yürüteceğini belirle |
+| Kullanıcılar verilerinin silinmesini isteyebilir mi? | **Evet** — e-posta: ertugrul@oyunfirsat.com (gizlilik politikası 7. bölüm). Cihazdaki veriler uygulama silinince silinir. **doğrula:** Analytics silme talebi için Google Analytics "Kullanıcı silme" akışını (app instance ID ile) nasıl yürüteceğini belirle |
 | Bağımsız güvenlik incelemesi | Hayır |
 | Gizlilik politikası URL'si | https://ertugrulunal9-ui.github.io/yazgi-app/privacy.html (yayında güncel sürüm olduğundan emin ol) |
 
