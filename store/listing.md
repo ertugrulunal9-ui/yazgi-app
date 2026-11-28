@@ -119,4 +119,4 @@ adb exec-out screencap -p > screenshot_01.png
 ## Play Store'a Girilecek Linkler
 - Privacy Policy: `https://ertugrulunal9-ui.github.io/yazgi-app/privacy.html`
 - Website: `https://github.com/ertugrulunal9-ui/yazgi-app` (opsiyonel)
-- Email: `yazgi.app.contact@gmail.com`
+- Email: `ertugrul@oyunfirsat.com`
