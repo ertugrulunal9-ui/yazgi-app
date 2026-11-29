@@ -1878,17 +1878,6 @@ export const TURKISH_EVENTS: GameEvent[] = [
         feedback: "Rahatça reddettin. Senin tarzın değil, herkes biliyor.",
       },
       {
-        id: 'sigara_try',
-        text: "Bir tane dene",
-        choiceType: 'PASSIVE',
-        reqPersonality: [{ axis: 'conformity', min: 50 }],
-        effect: { health: -15, discipline: -10, charisma: 5 },
-        personalityEffects: [{ axis: 'conformity', change: 3 }],
-        stressEffect: 10,
-        feedback: "Öksürdün, gözlerin yaşardı. Pek sevmedin ama 'cool' göründün.",
-        memory: { emotion: 'GUILT', weight: 'MEDIUM', customNote: 'Akran baskısına boyun eğdin' },
-      },
-      {
         id: 'sigara_excuse',
         text: "Bahane uydur ve kaç",
         choiceType: 'PASSIVE',
