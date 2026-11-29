@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veri Silme — Yazgı</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .subtitle { color: #888; font-size: 14px; margin-bottom: 40px; }
+    h2 { font-size: 18px; font-weight: 700; color: #fff; margin: 32px 0 12px; }
+    p { margin-bottom: 12px; color: #ccc; }
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #ccc; }
+    a { color: #a78bfa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      background: #1e1e2e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 40px;
+    }
+    hr { border: none; border-top: 1px solid #222; margin: 32px 0; }
+    .footer { color: #555; font-size: 13px; margin-top: 48px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Verilerini Silme</h1>
+    <p class="subtitle">Yazgı — Hayat Simülasyonu Oyunu · Geliştirici: Galile (Ertuğrul Ünal)</p>
+    <div class="badge">Son güncelleme: 29 Kasım 2026</div>
+
+    <p>
+      Yazgı'da hesap yoktur; adını, e-posta adresini veya telefon numaranı istemeyiz. Bu sayfa,
+      Yazgı ile ilgili verilerini nasıl silebileceğini ya da silinmesini nasıl isteyebileceğini anlatır.
+      Hangi verilerin neden işlendiği <a href="privacy.html">Gizlilik Politikası</a>'nda yazar.
+    </p>
+
+    <h2>1. Silme isteği nasıl gönderilir</h2>
+    <ol>
+      <li><a href="mailto:ertugrul@oyunfirsat.com?subject=Yaz%C4%9F%C4%B1%20veri%20silme">ertugrul@oyunfirsat.com</a> adresine "Yazgı veri silme" konulu bir e-posta gönder.</li>
+      <li>İsteğin hangi verileri kapsadığını yaz (kullanım istatistikleri, çökme raporları ya da ikisi). Bu e-postadaki adresini yalnızca isteğini yanıtlamak için kullanırız.</li>
+      <li>İsteğini en geç 30 gün içinde yanıtlarız. Hesap olmadığı ve uygulama sana ait bir kimlik göstermediği için, gönderilmiş istatistikleri ve çökme raporlarını çoğu zaman seninle güvenilir biçimde eşleştiremeyiz. Eşleştirebildiğimiz verileri siler ya da Google'dan silinmesini isteriz; eşleştiremezsek bunu nedeniyle birlikte yazarız. Bu veriler her durumda aşağıdaki sürelerin sonunda silinir.</li>
+    </ol>
+
+    <h2>2. Cihazındaki veriler (oyun kayıtları ve ayarlar)</h2>
+    <ul>
+      <li>Oyun kayıtların ve ayarların yalnızca cihazında tutulur; bizim sunucularımıza gönderilmez.</li>
+      <li>Yazgı'yı kaldırdığında cihazdaki tüm Yazgı verileri silinir ("Dışa Aktar" ile oluşturup paylaştığın kayıt kodları ve dosyalar hariç; onlar paylaştığın yerde kalır). Kaldırmadan silmek için: Android Ayarlar &gt; Uygulamalar &gt; Yazgı &gt; Depolama &gt; Verileri temizle (adlar cihazına göre biraz değişebilir).</li>
+      <li>Android yedeklemesi açıksa bu veriler Google hesabına da yedeklenmiş olabilir. Bu yedeği Android ve Google yönetir; bizim erişimimiz yoktur. Yedeği Google hesabının yedekleme ayarlarından yönetebilir ya da silebilirsin.</li>
+    </ul>
+
+    <h2>3. Kullanım istatistikleri (Firebase Analytics)</h2>
+    <ul>
+      <li>Yalnızca Yazgı'da "Kullanım İstatistikleri"ni açtıysan gönderilir; varsayılan olarak kapalıdır.</li>
+      <li>Göndermeyi durdurmak için: Yazgı &gt; Ayarlar &gt; Gizlilik &gt; Kullanım İstatistikleri'ni kapat.</li>
+      <li>Daha önce gönderilmiş istatistiklerin silinmesini 1. bölümdeki gibi isteyebilirsin. İstemesen de kullanıcı ve olay düzeyindeki istatistik verileri en fazla 14 ay sonra silinir; kimseyi tanımlamayan toplu sayılar (ör. günlük oyuncu sayısı) kalabilir. Google'ın verileri kendi sistemlerinden tamamen silmesi ek süre alabilir.</li>
+    </ul>
+
+    <h2>4. Çökme raporları (Firebase Crashlytics)</h2>
+    <ul>
+      <li>Uygulama çökerse bir çökme raporu gönderilir. Crashlytics bu raporları ve rapora bağlı kimlikleri 90 gün saklar, sonra siler.</li>
+      <li>Daha erken silinmesini 1. bölümdeki gibi isteyebilirsin.</li>
+    </ul>
+
+    <h2>5. Reklam verileri (Google AdMob)</h2>
+    <ul>
+      <li>Reklamlarla ilgili verileri Google kendi gizlilik ve saklama kurallarıyla işler; biz bu verileri kişi bazında tutmayız ve silemeyiz. Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google, iş ortaklarının sitelerini veya uygulamalarını kullandığınızda verileri nasıl kullanır</a>.</li>
+      <li>Kişiselleştirilmiş reklamları kapatmak için: Yazgı &gt; Ayarlar &gt; Gizlilik &gt; Kişiselleştirilmiş Reklam'ı kapat.</li>
+      <li>Android reklam kimliğini silmek ya da sıfırlamak için: Android Ayarlar &gt; Google &gt; Reklamlar (adlar Android sürümüne göre değişebilir).</li>
+    </ul>
+
+    <hr />
+
+    <h1>Deleting your data</h1>
+    <p class="subtitle">Yazgı — Life Simulation Game · Developer: Galile (Ertuğrul Ünal)</p>
+
+    <p>
+      Yazgı has no accounts; we never ask for your name, email address or phone number. This page explains
+      how to delete your Yazgı data or ask us to delete it. What we process and why is described in the
+      <a href="privacy.html">Privacy Policy</a> (in Turkish).
+    </p>
+
+    <h2>1. How to request deletion</h2>
+    <ol>
+      <li>Email <a href="mailto:ertugrul@oyunfirsat.com?subject=Yazgi%20data%20deletion">ertugrul@oyunfirsat.com</a> with the subject "Yazgı data deletion".</li>
+      <li>Say which data the request covers (usage statistics, crash reports or both). We use the email address only to answer your request.</li>
+      <li>We reply within 30 days. Because there are no accounts and the app shows you no identifier, we often cannot reliably match statistics or crash reports already sent to you. We delete the data we can match, or ask Google to delete it; if we cannot match it, we tell you why. Either way, this data is deleted at the end of the periods below.</li>
+    </ol>
+
+    <h2>2. Data on your device (game saves and settings)</h2>
+    <ul>
+      <li>Your saves and settings stay on your device and are never sent to our servers.</li>
+      <li>Uninstalling Yazgı deletes all Yazgı data on the device (except save codes and files you created with "Export" and shared; those stay wherever you shared them). To delete it without uninstalling: Android Settings &gt; Apps &gt; Yazgı &gt; Storage &gt; Clear data (names may vary by device).</li>
+      <li>If Android backup is on, this data may also be backed up to your Google account. Android and Google manage that backup; we have no access to it. You can manage or delete it in your Google account's backup settings.</li>
+    </ul>
+
+    <h2>3. Usage statistics (Firebase Analytics)</h2>
+    <ul>
+      <li>Sent only if you turned on "Usage Statistics" in Yazgı; it is off by default.</li>
+      <li>To stop sending: Yazgı &gt; Settings &gt; Privacy &gt; Usage Statistics, turn it off.</li>
+      <li>You can ask us to delete statistics already sent, as in section 1. Either way, user-level and event-level statistics are deleted after at most 14 months; aggregate counts that identify no one (e.g. daily player numbers) may remain. Google may need extra time to fully remove data from its systems.</li>
+    </ul>
+
+    <h2>4. Crash reports (Firebase Crashlytics)</h2>
+    <ul>
+      <li>If the app crashes, a crash report is sent. Crashlytics keeps these reports and the identifiers linked to them for 90 days, then deletes them.</li>
+      <li>You can ask for earlier deletion as in section 1.</li>
+    </ul>
+
+    <h2>5. Ad data (Google AdMob)</h2>
+    <ul>
+      <li>Google processes ad-related data under its own privacy and retention rules; we do not hold this data per person and cannot delete it. Details: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</li>
+      <li>To turn off personalized ads: Yazgı &gt; Settings &gt; Privacy &gt; Personalized Ads, turn it off.</li>
+      <li>To delete or reset your Android advertising ID: Android Settings &gt; Google &gt; Ads (names may vary by Android version).</li>
+    </ul>
+
+    <div class="footer">Yazgı · <a href="privacy.html">Gizlilik Politikası</a> · <a href="terms.html">Kullanım Şartları</a></div>
+  </div>
+</body>
+</html>

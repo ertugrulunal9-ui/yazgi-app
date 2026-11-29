@@ -24,7 +24,7 @@
 | Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | **Evet** |
 | Toplanan tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? | **Evet** (Google Mobile Ads ve Firebase: TLS/HTTPS) |
 | Hesap oluşturma yöntemi | **Uygulama hesap oluşturmayı desteklemiyor** (silme URL'si gerekmez) |
-| Kullanıcılar verilerinin silinmesini isteyebilir mi? | **Evet** — e-posta: ertugrul@oyunfirsat.com (gizlilik politikası 7. bölüm). Cihazdaki veriler uygulama silinince silinir. **doğrula:** Analytics silme talebi için Google Analytics "Kullanıcı silme" akışını (app instance ID ile) nasıl yürüteceğini belirle |
+| Kullanıcılar verilerinin silinmesini isteyebilir mi? | **Evet** — veri silme URL'si: https://ertugrulunal9-ui.github.io/yazgi-app/veri-silme.html (`docs/veri-silme.html`; e-posta ertugrul@oyunfirsat.com). Cihazdaki veriler uygulama silinince silinir. Sınır: uygulama oyuncuya kimlik (app instance ID) göstermediği için gönderilmiş istatistik/çökme verisi çoğu zaman kişiyle eşleştirilemez; sayfa bunu açıkça söyler. Kalıcı çözüm adayı: Ayarlar > Gizlilik'te kopyalanabilir destek kimliği ya da istatistik kapatılınca `resetAnalyticsData` |
 | Bağımsız güvenlik incelemesi | Hayır |
 | Gizlilik politikası URL'si | https://ertugrulunal9-ui.github.io/yazgi-app/privacy.html (yayında güncel sürüm olduğundan emin ol) |
 
@@ -50,7 +50,7 @@ Kısaltmalar: **T** = toplanıyor, **P** = paylaşılıyor (üçüncü tarafa ak
 
 | Veri türü | T | P | Kaynak | Amaç | İsteğe bağlı mı? |
 |---|---|---|---|---|---|
-| Kilitlenme günlükleri (Crash logs) | Evet | Hayır | Firebase Crashlytics (stack trace, çökme anındaki uygulama durumu) | Analiz (uygulama işlevselliği/hata ayıklama) | **Gerekli** (uygulama içinde kapatılamıyor) |
+| Kilitlenme günlükleri (Crash logs) | Evet | Evet | Firebase Crashlytics (stack trace, çökme anındaki uygulama durumu); AdMob (Google'ın açıklaması: "diagnostic information" çökme günlüklerini de içerir ve paylaşılır) | Uygulama işlevselliği, Analiz; AdMob için Reklam veya pazarlama, Sahtekarlığı önleme | **Gerekli** (uygulama içinde kapatılamıyor) |
 | Teşhis (Diagnostics) | Evet | Evet | AdMob (uygulama açılış süresi, takılma oranı, enerji kullanımı); Crashlytics (çökme anındaki cihaz meta verisi — paylaşılmaz) | Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme | **Gerekli** |
 | Diğer performans verileri | Hayır | — | — | — | — |
 
