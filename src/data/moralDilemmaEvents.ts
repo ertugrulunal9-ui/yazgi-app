@@ -2128,7 +2128,7 @@ export const MORAL_DILEMMA_EVENTS: GameEvent[] = [
       let base = `${partnerName} ile birlikteyken sınıftan çok çekici biri seninle flört etmeye başladı. "${partnerName} duyarsa ne olur?" diye düşünüyorsun ama... Bu ilgi hoşuna gidiyor.`;
 
       if (p.empathy > 70) {
-        return base + " Ama ${partnerName}'e ihanet etmek... Bunu yapabilir misin?";
+        return base + ` Ama ${partnerName}'e ihanet etmek... Bunu yapabilir misin?`;
       } else if (p.courage > 70) {
         return base + " Risk almak heyecan verici, değil mi?";
       }

@@ -600,10 +600,6 @@ export const enEventTranslationsOverrides: EventTranslationCatalog = {
         text: 'No thanks, not my thing',
         feedback: 'You refuse calmly. People already know this is not your lane.',
       },
-      sigara_try: {
-        text: 'Try one',
-        feedback: "You cough hard and your eyes water. Not great, but you look 'cool' for five seconds.",
-      },
       sigara_excuse: {
         text: 'Make an excuse and leave',
         feedback: "'Mom's calling,' you say and disappear. Cowardly or clever? Maybe both.",
