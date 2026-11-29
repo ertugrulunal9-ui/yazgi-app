@@ -398,7 +398,10 @@ export const uiStrings: DomainStrings = {
         good: 'İyi',
         normal: 'Normal',
         bad: 'Kötü',
-        prefix: 'Şansın',
+        // Seçimden önceki çip: zar atılmadan önceki eğilim (burç + telafi)
+        prefix: 'Şans eğilimi',
+        // Seçimden sonraki satır: atılan zarın gerçek sonucu
+        rollPrefix: 'Kader zarı',
         detailTitle: 'Şans Detayı',
         tokens: 'Kader Jetonu',
         pity: 'Telafi Bonusu',
@@ -1182,7 +1185,8 @@ export const uiStrings: DomainStrings = {
         good: 'Good',
         normal: 'Normal',
         bad: 'Bad',
-        prefix: 'Your luck',
+        prefix: 'Luck trend',
+        rollPrefix: 'Fate roll',
         detailTitle: 'Luck Details',
         tokens: 'Fate Tokens',
         pity: 'Pity Bonus',
