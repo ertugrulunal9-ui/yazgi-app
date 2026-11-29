@@ -589,6 +589,8 @@ export const runAdvanceTurn = ({
         commitEventPhase({
           event: forcedEvent,
           scheduledEvents: buildRemainingScheduledEvents(forcedSelection.id),
+          // Karne turunda açılan Sınav Dönemi zorunlu olay yüzünden kaybolmasın
+          isExamPeriodValue: isExamPeriod,
           echoSource: forcedSelection,
         });
         return;
@@ -609,6 +611,7 @@ export const runAdvanceTurn = ({
     commitEventPhase({
       event: turnCrisisEvent,
       scheduledEvents: [...pendingScheduledEvents, ...dueScheduledEvents],
+      isExamPeriodValue: isExamPeriod,
     });
     return;
   }
