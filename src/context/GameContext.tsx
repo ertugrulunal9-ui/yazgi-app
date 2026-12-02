@@ -21,6 +21,7 @@ import {
 } from '../utils/metaProgression';
 import { devLog } from '../utils/devLogger';
 import { isFeatureEnabled } from '../config/featureFlags';
+import { rehydrateSavedEvent } from '../hooks/useEvents/shared';
 
 export interface GameContextType {
   gameState: GameState;
@@ -96,6 +97,28 @@ const withSingleLevelUndoSnapshot = (state: GameState): GameState => {
       gameState: { ...snapshot.gameState, undoSnapshot: null },
     },
   };
+};
+
+/**
+ * Kayıttan gelen olayı (ve Geri Al'daki olayı) tanımına bağlar: JSON'da düşen dinamik metin ve seçenekler
+ * olmadan kartta çeviri anahtarı ya da boş seçenek çıkıyordu. Bkz. `rehydrateSavedEvent`.
+ */
+const withRehydratedEvents = (state: GameState): GameState => {
+  let next = state;
+  if (state.currentEvent) {
+    next = { ...next, currentEvent: rehydrateSavedEvent(state.currentEvent) };
+  }
+  const snapshot = state.undoSnapshot;
+  if (snapshot?.gameState?.currentEvent) {
+    next = {
+      ...next,
+      undoSnapshot: {
+        ...snapshot,
+        gameState: { ...snapshot.gameState, currentEvent: rehydrateSavedEvent(snapshot.gameState.currentEvent) },
+      },
+    };
+  }
+  return next;
 };
 
 const CLIFFHANGER_CONTINUATION_PRIORITY = 999;
@@ -186,7 +209,7 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children, onLoadGame
   const applySavedGame = useCallback((saved: SaveSlotData) => {
     const initial = getInitialGameState();
     const savedState: GameState | undefined = saved.gameState
-      ? withSingleLevelUndoSnapshot(saved.gameState)
+      ? withRehydratedEvents(withSingleLevelUndoSnapshot(saved.gameState))
       : undefined;
     const resolvedStats = savedState?.stats ?? saved.stats ?? initialStatsRef.current;
 
