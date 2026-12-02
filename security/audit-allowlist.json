@@ -96,6 +96,91 @@
       "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "reason": "Build/test-time only (moderate); fails the gate only through expo-router. Pulled in by glob (@expo/config, @expo/cli, React Native tooling and jest). Not bundled into the app or run on device (absent from the Android export source map). Fix blocked on Expo SDK / React Native upgrade."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
+      "package": "tar",
+      "reason": "Build-time only (moderate). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
     }
   ]
 }
