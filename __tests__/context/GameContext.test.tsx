@@ -17,6 +17,9 @@ import { resolveEnding } from '../../src/utils/endingResolver';
 import { createInitialFateState } from '../../src/systems/FateEngine';
 import { trackSpecialProgress } from '../../src/utils/achievementChecker';
 import { ensureStructuredGameState } from '../../src/utils/gameStateAdapter';
+import { EVENTS } from '../../src/data/events';
+import { GOAL_CHAIN_EVENTS } from '../../src/data/goalChainEvents';
+import { buildForcedRecoveryEvent } from '../../src/hooks/useEvents/shared';
 
 jest.mock('../../src/utils/achievementChecker', () => ({
   trackSpecialProgress: jest.fn((state: any) => state),
@@ -291,6 +294,71 @@ describe('GameContext', () => {
     expect(latestContext?.playerName).toBe('');
     expect(latestContext?.gameState.childhood.completed).toBe(true);
     expect(latestContext?.stats).toEqual(getInitialStats());
+  });
+
+  // Kayıt JSON olarak yazılır; olayın fonksiyon alanları (koşula göre metin, dinamik seçenekler) düşer.
+  // Yüklemede bunlar olay tanımından geri gelmeli, yoksa kartta çeviri anahtarı ya da boş seçenek çıkar.
+  it('restores dynamic text and choices of saved events after a JSON round trip', async () => {
+    await renderProvider();
+
+    const roundTrip = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
+    const dynamicTextEvent = EVENTS.find(evt => evt.id === 'npc_new_friend_opportunity')!;
+    const dynamicChoiceEvent = EVENTS.find(evt => evt.id === GOAL_CHAIN_EVENTS[0].id)!;
+    expect(typeof dynamicTextEvent.text).toBe('function');
+    expect(dynamicChoiceEvent.choices.every(choice => typeof choice === 'function')).toBe(true);
+
+    const savedTextEvent = roundTrip(dynamicTextEvent);
+    const savedChoiceEvent = roundTrip(dynamicChoiceEvent);
+    expect(savedTextEvent.text).toBeUndefined();
+    expect(savedChoiceEvent.choices.every(choice => choice === null)).toBe(true);
+
+    const savedState = {
+      ...getInitialGameState(),
+      age: 12,
+      turn: 44,
+      phase: 'EVENT' as const,
+      currentEvent: savedTextEvent,
+      undoSnapshot: {
+        gameState: { ...getInitialGameState(), age: 12, currentEvent: savedChoiceEvent },
+        stats: getInitialStats(),
+      },
+    };
+    const saveData = {
+      metadata: { slotId: '4' },
+      playerName: 'Round Trip',
+      stats: getInitialStats(),
+      gameState: savedState,
+    } as unknown as SaveSlotData;
+
+    await act(async () => {
+      await latestContext!.loadSavedGame('4', saveData);
+    });
+
+    const loadedEvent = latestContext!.gameState.currentEvent!;
+    expect(loadedEvent.id).toBe('npc_new_friend_opportunity');
+    expect(typeof loadedEvent.text).toBe('function');
+
+    const snapshotEvent = latestContext!.gameState.undoSnapshot!.gameState.currentEvent!;
+    expect(snapshotEvent.choices).toHaveLength(dynamicChoiceEvent.choices.length);
+    expect(snapshotEvent.choices.every(choice => typeof choice === 'function')).toBe(true);
+  });
+
+  it('keeps a runtime-only saved event as it was saved', async () => {
+    await renderProvider();
+
+    const runtimeEvent = JSON.parse(JSON.stringify(buildForcedRecoveryEvent()));
+    const saveData = {
+      metadata: { slotId: '5' },
+      playerName: 'Runtime',
+      stats: getInitialStats(),
+      gameState: { ...getInitialGameState(), phase: 'EVENT' as const, currentEvent: runtimeEvent },
+    } as unknown as SaveSlotData;
+
+    await act(async () => {
+      await latestContext!.loadSavedGame('5', saveData);
+    });
+
+    expect(latestContext!.gameState.currentEvent).toEqual(runtimeEvent);
   });
 
   it('starts new game with legacy bonuses and fate initialization', async () => {

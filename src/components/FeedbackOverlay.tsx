@@ -355,15 +355,15 @@ export const FeedbackOverlay: React.FC<FeedbackOverlayProps> = React.memo(({
           const reductionMap: Record<string, number> = { BLESSED: 40, FORTUNATE: 15, NEUTRAL: 0, UNLUCKY: 20, CURSED: 40 };
           const contradictsOutcome = fateContradictsOutcome(fr.outcome, getOutcomeDirection(lastResult.changes));
           const desc = contradictsOutcome
-            ? `${t('fate.indicator.prefix')}: ${outcomeLabel}. ${t(
+            ? `${t('fate.indicator.rollPrefix')}: ${outcomeLabel}. ${t(
               isBad ? 'fate.indicator.gainsReduced' : 'fate.indicator.lossesReduced',
               { pct: String(reductionMap[fr.outcome] ?? 0) }
             )}`
             : isGood
-              ? `${t('fate.indicator.prefix')}: ${outcomeLabel}! ${t('fate.indicator.effectsBuffed', { pct: String(pct) })}`
+              ? `${t('fate.indicator.rollPrefix')}: ${outcomeLabel}! ${t('fate.indicator.effectsBuffed', { pct: String(pct) })}`
               : isBad
-                ? `${t('fate.indicator.prefix')}: ${outcomeLabel}. ${t('fate.indicator.effectsNerfed', { pct: String(pct) })}`
-                : `${t('fate.indicator.prefix')}: ${outcomeLabel}`;
+                ? `${t('fate.indicator.rollPrefix')}: ${outcomeLabel}. ${t('fate.indicator.effectsNerfed', { pct: String(pct) })}`
+                : `${t('fate.indicator.rollPrefix')}: ${outcomeLabel}`;
           const color = isGood ? '#22c55e' : isBad ? '#f97316' : '#94a3b8';
           return (
             <View style={{

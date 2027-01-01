@@ -103,6 +103,8 @@ describe('event callback coverage', () => {
         if (typeof event.text === 'function') {
           const text = event.text(context);
           expect(typeof text).toBe('string');
+          // A "${name}" inside a normal quoted string is shown to the player as-is.
+          expect({ id: event.id, text }).toEqual({ id: event.id, text: expect.not.stringContaining('${') });
         } else {
           expect(typeof event.text).toBe('string');
         }

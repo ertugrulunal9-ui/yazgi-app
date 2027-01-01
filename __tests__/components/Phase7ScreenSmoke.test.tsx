@@ -19,6 +19,7 @@ import SaveManager from '../../src/save/SaveManager';
 import { CHAPTERS } from '../../src/config/gameBalance';
 import { buildChapterSummary } from '../../src/utils/milestoneBuilder';
 import * as achievementSystem from '../../src/systems/achievementSystem';
+import { showInterstitialAdDetailed } from '../../src/services/monetization';
 import type { AgeMilestoneSummary, GameState, UnlockedAchievement } from '../../src/types/game';
 
 jest.mock('react-native', () => {
@@ -135,7 +136,9 @@ jest.mock('../../src/components/AchievementToast', () => ({
 jest.mock('../../src/components/ReportCard', () => () => null);
 
 jest.mock('../../src/components/ExamPeriodModal', () => ({
-  ExamPeriodModal: () => null,
+  ExamPeriodModal: ({ visible }: { visible: boolean }) => (
+    visible ? require('react').createElement('Text', null, 'EXAM_PERIOD_OPEN') : null
+  ),
 }));
 
 jest.mock('../../src/components/DaySummaryModal', () => ({
@@ -209,6 +212,7 @@ jest.mock('../../src/services/monetization', () => ({
   getRemainingRewardedAds: jest.fn(() => 0),
   showContextualRewardedAd: jest.fn(async () => ({ success: false, error: 'not_available' })),
   showInterstitialAdDetailed: jest.fn(async () => ({ shown: false, reason: 'disabled' })),
+  preloadInterstitialAd: jest.fn(),
 }));
 
 jest.mock('../../src/utils/analyticsEvents', () => ({
@@ -536,6 +540,98 @@ describe('Phase 7 screen smoke', () => {
       const { visibleModals } = renderYearEnd([yearSummary(3)], [1], { milestoneAges: [3], chapterIds: [1] });
 
       expect(visibleModals()).toHaveLength(0);
+    });
+
+    // Y-029: 10 yaşın başında yıl sonu özeti ve Sınav Dönemi hedef olayının üstünde üst üste açılıyordu
+    describe('year end window and exam period at age 10', () => {
+      const EXAM_TITLE = 'EXAM_PERIOD_OPEN';
+      const renderAgeTen = (yearEndWindowsShown?: GameState['yearEndWindowsShown']) => {
+        const view = renderYearEnd([yearSummary(9)], [], yearEndWindowsShown);
+        const current = mockedUseGame();
+        mockedUseGame.mockReturnValue({
+          ...current,
+          gameState: { ...current.gameState, age: 10, isExamPeriod: true, examsTakenThisYear: [] },
+        });
+        view.rerender(<GameScreen onPhaseChange={jest.fn()} currentTab="hub" />);
+        return view;
+      };
+
+      it('shows one window at a time: year summary first, then the exam period', () => {
+        const updateGameState = jest.fn();
+        mockedUseGameActions.mockReturnValue({ updateGameState, updateStats: jest.fn(), setStats: jest.fn() } as any);
+        const view = renderAgeTen();
+        const { getByText, queryByText } = view;
+
+        expect(getByText('Age 9 Summary')).toBeTruthy();
+        expect(queryByText(EXAM_TITLE)).toBeNull();
+
+        fireEvent.press(getByText('Continue'));
+        expect(updateGameState).toHaveBeenCalledWith({
+          yearEndWindowsShown: { milestoneAges: [9], chapterIds: [] },
+        });
+        // Kapanış "gösterildi" bilgisini kayda yazar; sahte durum olduğu için elle uygula.
+        const current = mockedUseGame();
+        mockedUseGame.mockReturnValue({
+          ...current,
+          gameState: { ...current.gameState, yearEndWindowsShown: { milestoneAges: [9], chapterIds: [] } },
+        });
+        view.rerender(<GameScreen onPhaseChange={jest.fn()} currentTab="hub" />);
+
+        expect(view.queryByText('Age 9 Summary')).toBeNull();
+        expect(view.getByText(EXAM_TITLE)).toBeTruthy();
+      });
+
+      it('shows the exam period alone when the year summary was already closed', () => {
+        const { getByText, queryByText } = renderAgeTen({ milestoneAges: [9], chapterIds: [] });
+
+        expect(getByText(EXAM_TITLE)).toBeTruthy();
+        expect(queryByText('Age 9 Summary')).toBeNull();
+      });
+    });
+
+    // Y-013: geçiş reklamı yalnızca doğal arada; yıl sonu penceresinin üstüne açılmaz
+    describe('age transition interstitial', () => {
+      const mockedShowInterstitial = showInterstitialAdDetailed as jest.Mock;
+
+      const renderAgeUp = (closingYear: AgeMilestoneSummary) => {
+        const current = mockedUseGame();
+        const before = {
+          ...current.gameState,
+          age: 7,
+          metaProgression: { ...(current.gameState.metaProgression as object), totalRunsCompleted: 1 } as GameState['metaProgression'],
+          ageMilestoneSummaries: [],
+          chapterSummaries: [],
+          yearEndWindowsShown: undefined,
+        };
+        mockedUseGame.mockReturnValue({ ...current, gameState: before });
+        const view = render(<GameScreen onPhaseChange={jest.fn()} currentTab="hub" />);
+        expect(mockedShowInterstitial).not.toHaveBeenCalled();
+
+        mockedUseGame.mockReturnValue({
+          ...current,
+          gameState: { ...before, age: 8, ageMilestoneSummaries: [closingYear] },
+        });
+        // Yeni prop: memo'lu ekran yeniden çizilsin
+        view.rerender(<GameScreen onPhaseChange={jest.fn()} currentTab="hub" />);
+        return view;
+      };
+
+      it('waits for the year summary to close before trying the ad', () => {
+        const { getByText } = renderAgeUp(yearSummary(7));
+
+        expect(getByText('Age 7 Summary')).toBeTruthy();
+        expect(mockedShowInterstitial).not.toHaveBeenCalled();
+
+        fireEvent.press(getByText('Continue'));
+
+        expect(mockedShowInterstitial).toHaveBeenCalledTimes(1);
+      });
+
+      it('tries the ad at the age-up itself after a quiet year', () => {
+        renderAgeUp(yearSummary(7, false));
+
+        expect(mockedShowInterstitial).toHaveBeenCalledTimes(1);
+      });
     });
   });
 

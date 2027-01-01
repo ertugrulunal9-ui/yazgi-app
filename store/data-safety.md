@@ -24,7 +24,7 @@
 | Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | **Evet** |
 | Toplanan tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? | **Evet** (Google Mobile Ads ve Firebase: TLS/HTTPS) |
 | Hesap oluşturma yöntemi | **Uygulama hesap oluşturmayı desteklemiyor** (silme URL'si gerekmez) |
-| Kullanıcılar verilerinin silinmesini isteyebilir mi? | **Evet** — e-posta: yazgi.app.contact@gmail.com (gizlilik politikası 7. bölüm). Cihazdaki veriler uygulama silinince silinir. **doğrula:** Analytics silme talebi için Google Analytics "Kullanıcı silme" akışını (app instance ID ile) nasıl yürüteceğini belirle |
+| Kullanıcılar verilerinin silinmesini isteyebilir mi? | **Evet** — veri silme URL'si: https://ertugrulunal9-ui.github.io/yazgi-app/veri-silme.html (`docs/veri-silme.html`; e-posta ertugrul@oyunfirsat.com). Cihazdaki veriler uygulama silinince silinir. Sınır: uygulama oyuncuya kimlik (app instance ID) göstermediği için gönderilmiş istatistik/çökme verisi çoğu zaman kişiyle eşleştirilemez; sayfa bunu açıkça söyler. Kalıcı çözüm adayı: Ayarlar > Gizlilik'te kopyalanabilir destek kimliği ya da istatistik kapatılınca `resetAnalyticsData` |
 | Bağımsız güvenlik incelemesi | Hayır |
 | Gizlilik politikası URL'si | https://ertugrulunal9-ui.github.io/yazgi-app/privacy.html (yayında güncel sürüm olduğundan emin ol) |
 
@@ -50,7 +50,7 @@ Kısaltmalar: **T** = toplanıyor, **P** = paylaşılıyor (üçüncü tarafa ak
 
 | Veri türü | T | P | Kaynak | Amaç | İsteğe bağlı mı? |
 |---|---|---|---|---|---|
-| Kilitlenme günlükleri (Crash logs) | Evet | Hayır | Firebase Crashlytics (stack trace, çökme anındaki uygulama durumu) | Analiz (uygulama işlevselliği/hata ayıklama) | **Gerekli** (uygulama içinde kapatılamıyor) |
+| Kilitlenme günlükleri (Crash logs) | Evet | Evet | Firebase Crashlytics (stack trace, çökme anındaki uygulama durumu); AdMob (Google'ın açıklaması: "diagnostic information" çökme günlüklerini de içerir ve paylaşılır) | Uygulama işlevselliği, Analiz; AdMob için Reklam veya pazarlama, Sahtekarlığı önleme | **Gerekli** (uygulama içinde kapatılamıyor) |
 | Teşhis (Diagnostics) | Evet | Evet | AdMob (uygulama açılış süresi, takılma oranı, enerji kullanımı); Crashlytics (çökme anındaki cihaz meta verisi — paylaşılmaz) | Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme | **Gerekli** |
 | Diğer performans verileri | Hayır | — | — | — | — |
 
@@ -80,7 +80,7 @@ Not: Oyuncunun yazdığı karakter adı cihazda kalır; analitiğe yalnızca **u
 
 ## Kodda bilinen, formu etkileyebilecek notlar
 
-1. **`isWeb` tespiti native'de yanlıştı.** React Native `window` ve `navigator` tanımladığı için `typeof window !== 'undefined' && typeof navigator !== 'undefined'` kontrolü Android'de de `true` dönüyordu. `analytics.ts` ve `notificationService.ts` PR #23'te, `crashReporting.ts` ve `featureFlags.ts` sonra düzeltildi (`navigator.product !== 'ReactNative'`). Artık JS hata kayıtları (stack + `phase`/`action` breadcrumb) Crashlytics'e, Remote Config isteği Firebase'e gidiyor; gizlilik politikasına Remote Config eklendi. Yeni veri türü yok (FID zaten beyanlı). **Doğrula:** Firebase'in Play veri açıklamasında Remote Config için yazan amaç(lar)ı "Cihaz veya diğer kimlikler" satırının amaçlarına ekle (ör. Uygulama işlevselliği).
+1. **`isWeb` tespiti native'de yanlıştı.** React Native `window` ve `navigator` tanımladığı için `typeof window !== 'undefined' && typeof navigator !== 'undefined'` kontrolü Android'de de `true` dönüyordu. `analytics.ts` ve `notificationService.ts` PR #23'te, `crashReporting.ts` sonra düzeltildi (`navigator.product !== 'ReactNative'`): bu düzeltmeyi içeren derlemeden itibaren `ErrorBoundary`'nin yakaladığı JS hataları (hata mesajı, stack, `phase`/`action` notu) Crashlytics'e gider (cihazda doğrulanmadı); yeni veri türü yok ("Kilitlenme günlükleri" zaten beyanlı), gizlilik politikası ve veri silme sayfası "hata ekranı" için güncellendi. `featureFlags.ts` de PR #26'da düzeltildi: Remote Config isteği Firebase'e gidiyor; gizlilik politikasına Remote Config eklendi. Yeni veri türü yok (FID zaten beyanlı). **Doğrula:** Firebase'in Play veri açıklamasında Remote Config için yazan amaç(lar)ı "Cihaz veya diğer kimlikler" satırının amaçlarına ekle (ör. Uygulama işlevselliği).
 2. Crashlytics için uygulama içi kapatma anahtarı yok. KVKK açısından meşru menfaat dayanağıyla gerekli tutuldu — **doğrula** (istersen Ayarlar'a ayrı bir anahtar eklenebilir).
 3. Firebase Analytics veri saklama süresi Firebase/GA4 konsolunda ayarlanır (varsayılan 2 ay, en fazla 14 ay). Gizlilik politikası "en fazla 14 ay" diyor — **doğrula:** konsoldaki ayarı kontrol et.
 4. Gizlilik politikası "istatistikler reklam amacıyla kullanılmaz" diyor. Bu, uygulamadaki GA reklam sinyallerinin kapalı olmasına dayanır; GA4 konsolunda Google Signals ya da Google Ads/AdMob bağlantısıyla kitle paylaşımı açılırsa cümle yanlış olur — **doğrula:** konsolda ikisinin de kapalı olduğunu kontrol et.

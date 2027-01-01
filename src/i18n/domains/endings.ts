@@ -188,7 +188,7 @@ export const endingsStrings: DomainStrings = {
       whatIfDifferent: 'What if you had chosen differently?',
       alternativeEndingTitle: 'Alternative Ending ({goal})',
       gallery: {
-        collectionTab: 'Latest Collection ({discovered}/{total})',
+        collectionTab: 'Ending Collection ({discovered}/{total})',
         runsTab: 'Past Runs ({count})',
         emptyRuns: 'No completed runs yet.',
         runSummary: 'Age {age} • Match: %{compatibility} • {date}',

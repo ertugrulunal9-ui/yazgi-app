@@ -29,6 +29,16 @@ export const RECOVERABLE_STAT_KEYS: (keyof Stats)[] = [
 export const getEventById = (eventId: string): GameEvent | undefined =>
   EVENTS.find(evt => evt.id === eventId);
 
+/**
+ * Kayıt JSON olarak yazılır; olayın fonksiyon alanları (koşula göre üretilen metin, dinamik seçenekler,
+ * sonuç koşulları) bu sırada düşer. Yüklenen olay tanımlıysa canlı tanımı döner; anlık üretilen olaylar
+ * (zorunlu toparlanma, hedef değiştirme) kayıttaki hâliyle kalır.
+ */
+export const rehydrateSavedEvent = (event: GameEvent): GameEvent => {
+  if (event.id === FALLBACK_EVENT.id) return FALLBACK_EVENT;
+  return getEventById(event.id) ?? event;
+};
+
 export const buildRecentEvents = (
   recentEvents: string[],
   eventId: string,

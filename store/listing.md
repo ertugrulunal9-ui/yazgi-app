@@ -21,7 +21,7 @@ Ders mi çalışırsın, arkadaşlarınla mı takılırsın? Ailenle mi vakit ge
 Her yaş döneminde seni bekleyen farklı olaylar — aile tartışmaları, okul sınavları, arkadaşlık krizleri, beklenmedik fırsatlar.
 
 🏁 34 farklı son
-Sıradan bir hayat mı yaşarsın, yoksa efsane olur musun? Her oyun farklı — ending galerisini doldur.
+Sıradan bir hayat mı yaşarsın, yoksa efsane olur musun? Her oyun farklı — son koleksiyonunu doldur.
 
 🧠 Gelişen kişilik sistemi
 5 kişilik boyutu karakterinin nasıl büyüdüğünü belirler. Kararların zamanla seni şekillendirir.
@@ -29,7 +29,7 @@ Sıradan bir hayat mı yaşarsın, yoksa efsane olur musun? Her oyun farklı —
 💔 Kalıcı izler
 Bazı kararların sonuçları silinmez. Travmalar ve hayat dersleri oyun sonuna kadar seninle kalır.
 
-🏆 Legacy sistemi
+🏆 Miras sistemi
 Her oyun bir sonrakini etkiler. Bitirdiğin her hayat Miras puanı kazandırır; puan biriktikçe yeni hayatlara biraz daha güçlü başlarsın (küçük başlangıç bonusları).
 
 — Oyna. Seç. Pişman ol. Tekrar dene. —
@@ -119,4 +119,4 @@ adb exec-out screencap -p > screenshot_01.png
 ## Play Store'a Girilecek Linkler
 - Privacy Policy: `https://ertugrulunal9-ui.github.io/yazgi-app/privacy.html`
 - Website: `https://github.com/ertugrulunal9-ui/yazgi-app` (opsiyonel)
-- Email: `yazgi.app.contact@gmail.com`
+- Email: `ertugrul@oyunfirsat.com`
