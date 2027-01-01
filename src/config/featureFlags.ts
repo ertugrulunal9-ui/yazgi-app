@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type RemoteConfigValue = {
   asBoolean: () => boolean;
+  getSource: () => 'remote' | 'default' | 'static';
 };
 
 type RemoteConfigInstance = {
@@ -155,7 +156,11 @@ const saveDevOverrides = async (): Promise<void> => {
 const readRemoteFlags = (remoteConfig: RemoteConfigInstance): Partial<FeatureFlagState> => {
   const flags: Partial<FeatureFlagState> = {};
   for (const key of FEATURE_FLAG_KEYS) {
-    flags[key] = remoteConfig.getValue(key).asBoolean();
+    // Only server values; 'default' and 'static' (false if defaults were never set) use FEATURE_FLAGS.
+    const value = remoteConfig.getValue(key);
+    if (value.getSource() === 'remote') {
+      flags[key] = value.asBoolean();
+    }
   }
   return flags;
 };
@@ -220,7 +225,13 @@ export const refreshFeatureFlags = async (
 
       resolveFlags(readRemoteFlags(remoteConfig));
     } catch {
-      resolveFlags();
+      // A failed or timed-out fetch keeps the last activated values (the SDK persists them),
+      // so a remotely disabled feature does not turn back on while offline.
+      try {
+        resolveFlags(readRemoteFlags(remoteConfig));
+      } catch {
+        resolveFlags();
+      }
     }
   })().finally(() => {
     refreshInFlight = null;
