@@ -181,6 +181,156 @@
       "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
       "package": "tar",
       "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "reason": "Moderate; fails the gate only through css-select. Present in the Android app bundle but never called. In the bundle only react-native-svg's optional 'react-native-svg/css' entry (SvgCss, SvgWithCss, LocalSvg -> inlineStyles) uses css-select (which brings css-what and domutils), and that entry is there only because react-native-qrcode-svg imports LocalSvg for its logoSVG prop. The app renders <QRCode> with no logo or logoSVG (src/components/SaveExportModal.tsx) and never imports 'react-native-svg/css', so no SVG, CSS or selector text reaches this code. No in-range fix: css-select 5.2.2 (newest 5.x) allows only css-what ^6 and domutils ^3; the fixes (css-what 8.1.0, domutils 4.1.0) need css-select 7, while react-native-svg requires css-select ^5.1.0 (15.12.1 is the Expo SDK 54 version; 15.16.2 still does). Remove once react-native-svg moves to a patched css-select. Re-check before adding a QR logoSVG or any import of 'react-native-svg/css'."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "reason": "Moderate; fails the gate only through css-select. Present in the Android app bundle but never called. In the bundle only react-native-svg's optional 'react-native-svg/css' entry (SvgCss, SvgWithCss, LocalSvg -> inlineStyles) uses css-select (which brings css-what and domutils), and that entry is there only because react-native-qrcode-svg imports LocalSvg for its logoSVG prop. The app renders <QRCode> with no logo or logoSVG (src/components/SaveExportModal.tsx) and never imports 'react-native-svg/css', so no SVG, CSS or selector text reaches this code. No in-range fix: css-select 5.2.2 (newest 5.x) allows only css-what ^6 and domutils ^3; the fixes (css-what 8.1.0, domutils 4.1.0) need css-select 7, while react-native-svg requires css-select ^5.1.0 (15.12.1 is the Expo SDK 54 version; 15.16.2 still does). Remove once react-native-svg moves to a patched css-select. Re-check before adding a QR logoSVG or any import of 'react-native-svg/css'."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "reason": "Moderate; fails the gate only through css-select. Present in the Android app bundle but never called. In the bundle only react-native-svg's optional 'react-native-svg/css' entry (SvgCss, SvgWithCss, LocalSvg -> inlineStyles) uses css-select (which brings css-what and domutils), and that entry is there only because react-native-qrcode-svg imports LocalSvg for its logoSVG prop. The app renders <QRCode> with no logo or logoSVG (src/components/SaveExportModal.tsx) and never imports 'react-native-svg/css', so no SVG, CSS or selector text reaches this code. No in-range fix: css-select 5.2.2 (newest 5.x) allows only css-what ^6 and domutils ^3; the fixes (css-what 8.1.0, domutils 4.1.0) need css-select 7, while react-native-svg requires css-select ^5.1.0 (15.12.1 is the Expo SDK 54 version; 15.16.2 still does). Remove once react-native-svg moves to a patched css-select. Re-check before adding a QR logoSVG or any import of 'react-native-svg/css'."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "reason": "Present in the Android app bundle but never called. In the bundle only react-native-svg's optional 'react-native-svg/css' entry (SvgCss, SvgWithCss, LocalSvg -> inlineStyles) uses css-select (which brings css-what and domutils), and that entry is there only because react-native-qrcode-svg imports LocalSvg for its logoSVG prop. The app renders <QRCode> with no logo or logoSVG (src/components/SaveExportModal.tsx) and never imports 'react-native-svg/css', so no SVG, CSS or selector text reaches this code. No in-range fix: css-select 5.2.2 (newest 5.x) allows only css-what ^6 and domutils ^3; the fixes (css-what 8.1.0, domutils 4.1.0) need css-select 7, while react-native-svg requires css-select ^5.1.0 (15.12.1 is the Expo SDK 54 version; 15.16.2 still does). Remove once react-native-svg moves to a patched css-select. Re-check before adding a QR logoSVG or any import of 'react-native-svg/css'."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "reason": "Moderate. Present in the Android app bundle but never called. In the bundle only react-native-svg's optional 'react-native-svg/css' entry (SvgCss, SvgWithCss, LocalSvg -> inlineStyles) uses css-select (which brings css-what and domutils), and that entry is there only because react-native-qrcode-svg imports LocalSvg for its logoSVG prop. The app renders <QRCode> with no logo or logoSVG (src/components/SaveExportModal.tsx) and never imports 'react-native-svg/css', so no SVG, CSS or selector text reaches this code. No in-range fix: css-select 5.2.2 (newest 5.x) allows only css-what ^6 and domutils ^3; the fixes (css-what 8.1.0, domutils 4.1.0) need css-select 7, while react-native-svg requires css-select ^5.1.0 (15.12.1 is the Expo SDK 54 version; 15.16.2 still does). Remove once react-native-svg moves to a patched css-select. Re-check before adding a QR logoSVG or any import of 'react-native-svg/css'."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "reason": "Moderate. Present in the Android app bundle but never called. In the bundle only react-native-svg's optional 'react-native-svg/css' entry (SvgCss, SvgWithCss, LocalSvg -> inlineStyles) uses css-select (which brings css-what and domutils), and that entry is there only because react-native-qrcode-svg imports LocalSvg for its logoSVG prop. The app renders <QRCode> with no logo or logoSVG (src/components/SaveExportModal.tsx) and never imports 'react-native-svg/css', so no SVG, CSS or selector text reaches this code. No in-range fix: css-select 5.2.2 (newest 5.x) allows only css-what ^6 and domutils ^3; the fixes (css-what 8.1.0, domutils 4.1.0) need css-select 7, while react-native-svg requires css-select ^5.1.0 (15.12.1 is the Expo SDK 54 version; 15.16.2 still does). Remove once react-native-svg moves to a patched css-select. Re-check before adding a QR logoSVG or any import of 'react-native-svg/css'."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "reason": "Moderate. Present in the Android app bundle but never called. In the bundle only react-native-svg's optional 'react-native-svg/css' entry (SvgCss, SvgWithCss, LocalSvg -> inlineStyles) uses css-select (which brings css-what and domutils), and that entry is there only because react-native-qrcode-svg imports LocalSvg for its logoSVG prop. The app renders <QRCode> with no logo or logoSVG (src/components/SaveExportModal.tsx) and never imports 'react-native-svg/css', so no SVG, CSS or selector text reaches this code. No in-range fix: css-select 5.2.2 (newest 5.x) allows only css-what ^6 and domutils ^3; the fixes (css-what 8.1.0, domutils 4.1.0) need css-select 7, while react-native-svg requires css-select ^5.1.0 (15.12.1 is the Expo SDK 54 version; 15.16.2 still does). Remove once react-native-svg moves to a patched css-select. Re-check before adding a QR logoSVG or any import of 'react-native-svg/css'."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "reason": "Moderate. Present in the Android app bundle but never called. In the bundle only react-native-svg's optional 'react-native-svg/css' entry (SvgCss, SvgWithCss, LocalSvg -> inlineStyles) uses css-select (which brings css-what and domutils), and that entry is there only because react-native-qrcode-svg imports LocalSvg for its logoSVG prop. The app renders <QRCode> with no logo or logoSVG (src/components/SaveExportModal.tsx) and never imports 'react-native-svg/css', so no SVG, CSS or selector text reaches this code. No in-range fix: css-select 5.2.2 (newest 5.x) allows only css-what ^6 and domutils ^3; the fixes (css-what 8.1.0, domutils 4.1.0) need css-select 7, while react-native-svg requires css-select ^5.1.0 (15.12.1 is the Expo SDK 54 version; 15.16.2 still does). Remove once react-native-svg moves to a patched css-select. Re-check before adding a QR logoSVG or any import of 'react-native-svg/css'."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "reason": "Present in the Android app bundle but never called. In the bundle only react-native-svg's optional 'react-native-svg/css' entry (SvgCss, SvgWithCss, LocalSvg -> inlineStyles) uses css-select (which brings css-what and domutils), and that entry is there only because react-native-qrcode-svg imports LocalSvg for its logoSVG prop. The app renders <QRCode> with no logo or logoSVG (src/components/SaveExportModal.tsx) and never imports 'react-native-svg/css', so no SVG, CSS or selector text reaches this code. No in-range fix: css-select 5.2.2 (newest 5.x) allows only css-what ^6 and domutils ^3; the fixes (css-what 8.1.0, domutils 4.1.0) need css-select 7, while react-native-svg requires css-select ^5.1.0 (15.12.1 is the Expo SDK 54 version; 15.16.2 still does). Remove once react-native-svg moves to a patched css-select. Re-check before adding a QR logoSVG or any import of 'react-native-svg/css'."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "reason": "Build-time only (moderate); fails the gate only through expo-router. glob 13 is pulled in by @expo/cli, @expo/config, @expo/config-plugins, @expo/fingerprint and @expo/metro-config (Expo SDK 54). Node filesystem library, not bundled into the app or run on device (absent from the Android export source map). Every glob 13.x is affected; the fixes are in glob 15 (15.0.14 covers all), outside the ^13.0.0 range these packages allow; blocked on Expo SDK upgrade."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-ph72-6qx5-m2gq",
+      "package": "glob",
+      "reason": "Build-time only (moderate); fails the gate only through expo-router. glob 13 is pulled in by @expo/cli, @expo/config, @expo/config-plugins, @expo/fingerprint and @expo/metro-config (Expo SDK 54). Node filesystem library, not bundled into the app or run on device (absent from the Android export source map). Every glob 13.x is affected; the fixes are in glob 15 (15.0.14 covers all), outside the ^13.0.0 range these packages allow; blocked on Expo SDK upgrade."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+      "package": "glob",
+      "reason": "Build-time only (low); fails the gate only through expo-router. glob 13 is pulled in by @expo/cli, @expo/config, @expo/config-plugins, @expo/fingerprint and @expo/metro-config (Expo SDK 54). Node filesystem library, not bundled into the app or run on device (absent from the Android export source map). Every glob 13.x is affected; the fixes are in glob 15 (15.0.14 covers all), outside the ^13.0.0 range these packages allow; blocked on Expo SDK upgrade."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "reason": "Build-time only (moderate); fails the gate only through expo-router. Pulled in by glob 13 and by @expo/cli, @expo/fingerprint and @expo/metro-config (Expo SDK 54). Not bundled into the app or run on device (absent from the Android export source map). Fixed only after minimatch 11.0.7, outside the ^9.0.0 (@expo packages) and ^10.2.2 (glob 13) ranges; blocked on Expo SDK upgrade."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "reason": "Build/test-time only (moderate); fails the gate only through expo-router (installed but unused; pins semver ~7.6.3). The ReDoS needs an attacker-supplied range string; here semver only reads versions from package metadata in Expo CLI, Babel, jest and React Native tooling. Not bundled into the app or run on device (absent from the Android export source map). The fix is 7.8.6, outside expo-router's ~7.6.3 and the exact 7.7.2 pin of react-native-reanimated and react-native-worklets; blocked on Expo SDK upgrade."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+      "package": "tar",
+      "reason": "Build-time only. Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-hjrx-998g-jwmr",
+      "package": "tar",
+      "reason": "Build-time only (low). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-9pfw-68pj-348w",
+      "package": "tar",
+      "reason": "Build-time only (low). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-2h56-6pjq-xv8m",
+      "package": "tar",
+      "reason": "Build-time only (low). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-5vw7-xqq4-x9hg",
+      "package": "tar",
+      "reason": "Build-time only (moderate). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-5mp5-f8vr-fwgg",
+      "package": "tar",
+      "reason": "Build-time only (moderate). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-qm2x-gh7j-rqqf",
+      "package": "tar",
+      "reason": "Build-time only (moderate). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-8282-h5g3-523j",
+      "package": "tar",
+      "reason": "Build-time only (moderate). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-844h-fxvq-x544",
+      "package": "tar",
+      "reason": "Build-time only (moderate). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-p4w4-63wp-74wq",
+      "package": "tar",
+      "reason": "Build-time only (moderate). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-fv35-hr65-fh5c",
+      "package": "tar",
+      "reason": "Build-time only (moderate). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
+      "package": "tar",
+      "reason": "Build-time only (low). Pulled in by @expo/cli (Expo SDK 54), which uses tar only to unpack the expo prebuild template from the npm registry and the Expo Go app for the iOS simulator (the Android Expo Go APK is not unpacked). This repo commits android/ (bare workflow), so EAS Android builds do not run prebuild. Not bundled into the app or run on device (absent from the Android export source map). Lockfile is on tar 7.5.24, the newest 7.x; the fix is tar 8.x, which is outside @expo/cli ^7.5.2 and needs Node >= 22 (CI uses Node 20). Remove once Expo SDK moves to tar 8."
     }
   ]
 }
